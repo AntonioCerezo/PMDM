@@ -3,9 +3,9 @@ package com.example.listaantonio;
 public class Videojuego {
     private String titulo;
     private String plataforma;
-    private int imagen; // el recurso de la imagen: R.drawable.algo
+    private String imagen;
 
-    public Videojuego(String titulo, String plataforma, int imagen) {
+    public Videojuego(String titulo, String plataforma, String imagen) {
         this.titulo = titulo;
         this.plataforma = plataforma;
         this.imagen = imagen;
@@ -19,7 +19,7 @@ public class Videojuego {
         return plataforma;
     }
 
-    public int getImagen() {
+    public String getImagen() {
         return imagen;
     }
 }

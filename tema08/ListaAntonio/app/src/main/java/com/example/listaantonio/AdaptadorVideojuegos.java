@@ -8,18 +8,15 @@ import android.widget.TextView;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+import com.bumptech.glide.Glide;
 import java.util.ArrayList;
 
 public class AdaptadorVideojuegos extends RecyclerView.Adapter<AdaptadorVideojuegos.ViewHolder> {
-
-    // La lista de datos que va a pintar
     private final ArrayList<Videojuego> videojuegos;
-
     public AdaptadorVideojuegos(ArrayList<Videojuego> videojuegos) {
         this.videojuegos = videojuegos;
     }
 
-    // El ViewHolder guarda las vistas de UNA fila
     public static class ViewHolder extends RecyclerView.ViewHolder {
         ImageView ivImagen;
         TextView tvTitulo;
@@ -46,9 +43,10 @@ public class AdaptadorVideojuegos extends RecyclerView.Adapter<AdaptadorVideojue
         Videojuego videojuego = videojuegos.get(position);
         holder.tvTitulo.setText(videojuego.getTitulo());
         holder.tvSubtitulo.setText(videojuego.getPlataforma());
-        holder.ivImagen.setImageResource(videojuego.getImagen());
+        Glide.with(holder.itemView)
+                .load(videojuego.getImagen())
+                .into(holder.ivImagen);
 
-        // Al tocar la fila, un Toast con su título
         holder.itemView.setOnClickListener(v ->
                 Toast.makeText(v.getContext(),
                         videojuego.getTitulo(),
