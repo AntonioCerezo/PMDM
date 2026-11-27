@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "titulo": "Resident Evil 4",
+    "plataforma": "PS5",
+    "imagen": "https://picsum.photos/id/1011/300/300"
+  },
+  {
+    "id": 2,
+    "titulo": "God of War Ragnarok",
+    "plataforma": "PS5",
+    "imagen": "https://picsum.photos/id/1015/300/300"
+  },
+  {
+    "id": 3,
+    "titulo": "Super Mario Odyssey",
+    "plataforma": "Switch",
+    "imagen": "https://picsum.photos/id/1016/300/300"
+  },
+  {
+    "id": 4,
+    "titulo": "The Legend of Zelda: Ocarina of Time",
+    "plataforma": "Switch",
+    "imagen": "https://picsum.photos/id/1018/300/300"
+  },
+  {
+    "id": 5,
+    "titulo": "Final Fantasy VII Remake",
+    "plataforma": "PS5",
+    "imagen": "https://picsum.photos/id/1019/300/300"
+  },
+  {
+    "id": 6,
+    "titulo": "Uncharted 4",
+    "plataforma": "PS5",
+    "imagen": "https://picsum.photos/id/1020/300/300"
+  },
+  {
+    "id": 7,
+    "titulo": "Titanfall 2",
+    "plataforma": "PC",
+    "imagen": "https://picsum.photos/id/1021/300/300"
+  },
+  {
+    "id": 8,
+    "titulo": "Blasphemous",
+    "plataforma": "PC",
+    "imagen": "https://picsum.photos/id/1022/300/300"
+  }
+]
