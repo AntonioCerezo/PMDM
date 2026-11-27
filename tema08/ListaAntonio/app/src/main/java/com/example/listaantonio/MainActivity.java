@@ -1,6 +1,8 @@
 package com.example.listaantonio;
 
 import android.os.Bundle;
+import android.util.Log;
+import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -9,9 +11,19 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 
 public class MainActivity extends AppCompatActivity {
+
+    private static final String TAG = "MainActivity";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -24,26 +36,38 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        // 1. Los datos: al menos 8 elementos
         ArrayList<Videojuego> videojuegos = new ArrayList<>();
-        videojuegos.add(new Videojuego("Spider-Man 2", "PlayStation 5", R.drawable.spiderman2));
-        videojuegos.add(new Videojuego("God of War", "PlayStation 4 / 5", R.drawable.god_of_war));
-        videojuegos.add(new Videojuego("Hollow Knight", "Multiplataforma", R.drawable.hollow_knight));
-        videojuegos.add(new Videojuego("EA Sports FC 27", "Multiplataforma", R.drawable.fifa_27));
-        videojuegos.add(new Videojuego("Spider-Man Miles Morales", "PlayStation 5", R.drawable.spiderman2));
-        videojuegos.add(new Videojuego("God of War Ragnarok", "PlayStation 5", R.drawable.god_of_war));
-        videojuegos.add(new Videojuego("Silksong", "Multiplataforma", R.drawable.hollow_knight));
-        videojuegos.add(new Videojuego("FIFA 26", "Multiplataforma", R.drawable.fifa_27));
-        videojuegos.add(new Videojuego("Spider-Man Remastered", "PC / PS5", R.drawable.spiderman2));
-        videojuegos.add(new Videojuego("God of War III", "PlayStation 4", R.drawable.god_of_war));
-        videojuegos.add(new Videojuego("Hollow Knight: Voidheart", "Multiplataforma", R.drawable.hollow_knight));
-        videojuegos.add(new Videojuego("EA Sports FC 26", "Multiplataforma", R.drawable.fifa_27));
+        try {
+            JSONArray array = new JSONArray(leerRaw(R.raw.datos));
+            for (int i = 0; i < array.length(); i++) {
+                JSONObject objeto = array.getJSONObject(i);
+                videojuegos.add(new Videojuego(
+                        objeto.getString("titulo"),
+                        objeto.getString("plataforma"),
+                        objeto.getString("imagen")));
+            }
+        } catch (IOException | JSONException e) {
+            Log.e(TAG, "Error al leer datos.json", e);
+            Toast.makeText(this, R.string.error_json, Toast.LENGTH_LONG).show();
+        }
 
-        // 2. La lista: cómo se colocan las filas y quién las pinta
         RecyclerView rvVideojuegos = findViewById(R.id.rvVideojuegos);
         rvVideojuegos.setLayoutManager(new LinearLayoutManager(this));
         rvVideojuegos.addItemDecoration(
                 new DividerItemDecoration(this, DividerItemDecoration.VERTICAL));
         rvVideojuegos.setAdapter(new AdaptadorVideojuegos(videojuegos));
+    }
+
+    private String leerRaw(int idRecurso) throws IOException {
+        try (InputStream entrada = getResources().openRawResource(idRecurso);
+             BufferedReader lector = new BufferedReader(
+                     new InputStreamReader(entrada, StandardCharsets.UTF_8))) {
+            StringBuilder texto = new StringBuilder();
+            String linea;
+            while ((linea = lector.readLine()) != null) {
+                texto.append(linea).append('\n');
+            }
+            return texto.toString();
+        }
     }
 }
