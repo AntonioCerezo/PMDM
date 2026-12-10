@@ -2,6 +2,7 @@ package com.example.listaantonio;
 
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
 import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -15,6 +16,7 @@ import com.android.volley.Request;
 import com.android.volley.RequestQueue;
 import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.Volley;
+import com.google.android.material.progressindicator.CircularProgressIndicator;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -28,6 +30,7 @@ public class MainActivity extends AppCompatActivity {
     private ArrayList<Videojuego> videojuegos;
     private AdaptadorVideojuegos adaptador;
     private RequestQueue cola;
+    private CircularProgressIndicator indicadorCarga;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,6 +52,8 @@ public class MainActivity extends AppCompatActivity {
                 new DividerItemDecoration(this, DividerItemDecoration.VERTICAL));
         rvVideojuegos.setAdapter(adaptador);
 
+        indicadorCarga = findViewById(R.id.indicadorCarga);
+
         cola = Volley.newRequestQueue(this);
         cargarVideojuegos();
     }
@@ -56,11 +61,16 @@ public class MainActivity extends AppCompatActivity {
     private void cargarVideojuegos() {
         JsonArrayRequest peticion = new JsonArrayRequest(
                 Request.Method.GET, URL_LISTAR, null,
-                respuesta -> rellenarLista(respuesta),
+                respuesta -> {
+                    indicadorCarga.setVisibility(View.GONE);
+                    rellenarLista(respuesta);
+                },
                 error -> {
+                    indicadorCarga.setVisibility(View.GONE);
                     Log.e(TAG, "Error al pedir " + URL_LISTAR, error);
                     Toast.makeText(this, R.string.error_conexion, Toast.LENGTH_LONG).show();
                 });
+        indicadorCarga.setVisibility(View.VISIBLE);
         cola.add(peticion);
     }
 
