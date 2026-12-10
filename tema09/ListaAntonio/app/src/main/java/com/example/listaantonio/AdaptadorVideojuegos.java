@@ -1,11 +1,11 @@
 package com.example.listaantonio;
 
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
@@ -13,6 +13,7 @@ import java.util.ArrayList;
 
 public class AdaptadorVideojuegos extends RecyclerView.Adapter<AdaptadorVideojuegos.ViewHolder> {
     private final ArrayList<Videojuego> videojuegos;
+
     public AdaptadorVideojuegos(ArrayList<Videojuego> videojuegos) {
         this.videojuegos = videojuegos;
     }
@@ -47,10 +48,11 @@ public class AdaptadorVideojuegos extends RecyclerView.Adapter<AdaptadorVideojue
                 .load(videojuego.getImagen())
                 .into(holder.ivImagen);
 
-        holder.itemView.setOnClickListener(v ->
-                Toast.makeText(v.getContext(),
-                        videojuego.getTitulo(),
-                        Toast.LENGTH_SHORT).show());
+        holder.itemView.setOnClickListener(v -> {
+            Intent intent = new Intent(v.getContext(), DetalleActivity.class);
+            intent.putExtra(DetalleActivity.EXTRA_ID, videojuego.getId());
+            v.getContext().startActivity(intent);
+        });
     }
 
     @Override
