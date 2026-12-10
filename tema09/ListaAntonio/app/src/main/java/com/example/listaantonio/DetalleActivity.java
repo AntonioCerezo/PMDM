@@ -3,6 +3,7 @@ package com.example.listaantonio;
 import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -28,6 +29,7 @@ public class DetalleActivity extends AppCompatActivity {
     private ImageView ivImagenDetalle;
     private TextView tvTituloDetalle;
     private TextView tvPlataformaDetalle;
+    private TextView tvErrorDetalle;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,6 +51,7 @@ public class DetalleActivity extends AppCompatActivity {
         ivImagenDetalle = findViewById(R.id.ivImagenDetalle);
         tvTituloDetalle = findViewById(R.id.tvTituloDetalle);
         tvPlataformaDetalle = findViewById(R.id.tvPlataformaDetalle);
+        tvErrorDetalle = findViewById(R.id.tvErrorDetalle);
 
         int id = getIntent().getIntExtra(EXTRA_ID, -1);
         cargarDetalle(id);
@@ -65,7 +68,12 @@ public class DetalleActivity extends AppCompatActivity {
                 respuesta -> mostrarDetalle(respuesta),
                 error -> {
                     Log.e(TAG, "Error al pedir " + url, error);
-                    Toast.makeText(this, R.string.error_conexion, Toast.LENGTH_LONG).show();
+                    if (error.networkResponse != null && error.networkResponse.statusCode == 404) {
+                        tvErrorDetalle.setText(R.string.error_no_existe);
+                    } else {
+                        tvErrorDetalle.setText(R.string.error_conexion);
+                    }
+                    tvErrorDetalle.setVisibility(View.VISIBLE);
                 });
         cola.add(peticion);
     }
